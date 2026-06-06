@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hang | 个人作品集</title>
+    <meta
+      name="description"
+      content="一个中文优先的高级个人作品集，用于展示项目、能力、经历与长期思考。"
+    />
+    <meta name="author" content="Hang" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <meta property="og:title" content="Hang | 个人作品集" />
+    <meta
+      property="og:description"
+      content="产品感、工程力与审美判断的个人主页。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/hero-composition.webp" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-elevate>
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-text" data-profile="shortName">Hang</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#work">项目</a>
+        <a href="#capabilities">能力</a>
+        <a href="#timeline">经历</a>
+        <a href="#writing">思考</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span aria-hidden="true"></span>
+        <span class="sr-only">打开导航</span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="#work">项目</a>
+      <a href="#capabilities">能力</a>
+      <a href="#timeline">经历</a>
+      <a href="#writing">思考</a>
+      <a href="#contact">联系</a>
+    </nav>
+
+    <main id="main">
+      <section class="hero section" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent builder · Product-minded engineer</p>
+          <h1 id="hero-title">
+            <span data-profile="name">Hang</span>
+            <span data-profile="headline">把复杂想法做成清晰、可靠、好用的产品体验。</span>
+          </h1>
+          <p class="hero-summary" data-profile="bio">
+            这里是你的个人作品集首版。它适合展示工程能力、产品判断、审美品味与长期思考，后续只需替换姓名、项目、链接和图片即可上线。
+          </p>
+          <div class="hero-actions" aria-label="主要操作">
+            <a class="button primary" href="#work">查看项目</a>
+            <a class="button secondary" data-profile-href="email" href="mailto:hello@example.com">
+              发邮件
+            </a>
+          </div>
+          <dl class="hero-stats" aria-label="个人亮点">
+            <div>
+              <dt>03</dt>
+              <dd>精选项目位</dd>
+            </div>
+            <div>
+              <dt>06</dt>
+              <dd>能力方向</dd>
+            </div>
+            <div>
+              <dt>∞</dt>
+              <dd>持续迭代</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual">
+          <img
+            src="./assets/hero-composition.webp"
+            alt="抽象的工作台、界面与项目资料组合图，象征个人作品集的设计与工程能力。"
+            width="1800"
+            height="1200"
+          />
+          <figcaption>
+            <span>Portfolio system</span>
+            <span>2026 edition</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section intro-band" aria-label="定位">
+        <p>
+          我关注从问题定义到可交付体验的完整链路：把松散需求收束成结构，把技术方案落实为稳定产品，把界面细节打磨到足够自然。
+        </p>
+      </section>
+
+      <section class="section work-section" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">精选项目</h2>
+          <p>
+            这里先放三组高质量占位项目，覆盖系统设计、AI 工具和知识产品。替换成真实项目时，保持同样的信息密度即可。
+          </p>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="capabilities-title">能力版图</h2>
+        </div>
+        <div class="capability-layout">
+          <div class="capability-statement">
+            <p>
+              首版页面将你塑造成一个能把产品、工程和表达串起来的人：既能处理系统复杂度，也关心用户真正看到和感受到的东西。
+            </p>
+          </div>
+          <div class="capability-grid" id="capability-grid"></div>
+        </div>
+      </section>
+
+      <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Trajectory</p>
+          <h2 id="timeline-title">经历时间线</h2>
+        </div>
+        <ol class="timeline" id="timeline-list"></ol>
+      </section>
+
+      <section class="section writing-section" id="writing" aria-labelledby="writing-title">
+        <div class="section-heading">
+          <p class="eyebrow">Writing</p>
+          <h2 id="writing-title">文章与思考</h2>
+          <p>
+            预留给博客、项目复盘、学习笔记或公开演讲。它让网站不仅展示结果，也展示你的思考方式。
+          </p>
+        </div>
+        <div class="writing-list" id="writing-list"></div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">让下一次合作从一句话开始。</h2>
+          <p>
+            你可以把这里改成求职、合作、咨询、开源交流或任何更贴近你的行动入口。
+          </p>
+        </div>
+        <div class="contact-panel">
+          <a class="contact-link" data-profile-href="email" href="mailto:hello@example.com">
+            <span>邮箱</span>
+            <strong data-profile="emailText">hello@example.com</strong>
+          </a>
+          <a class="contact-link" data-profile-href="github" href="https://github.com/" target="_blank" rel="noreferrer">
+            <span>GitHub</span>
+            <strong data-profile="githubText">github.com/yourname</strong>
+          </a>
+          <a class="contact-link" data-profile-href="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+            <span>LinkedIn</span>
+            <strong data-profile="linkedinText">linkedin.com/in/yourname</strong>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-profile="name">Hang</span> · Built for GitHub Pages ·
+        <span id="year">2026</span>
+      </p>
+      <a href="#top">回到顶部</a>
+    </footer>
+  </body>
+</html>
