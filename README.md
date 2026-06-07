@@ -2,18 +2,28 @@
 
 `Self-Web` 是 study996-not 的个人主页静态站，用于展示项目实践、学习轨迹、工具实验和长期思考。它可以直接部署到 GitHub Pages，不需要构建流程。
 
-## 这次改版方向
+## 这次增强方向
 
-- 修正主页从通用模板到个人主页的表达，让首屏更快说明“我是谁、这里展示什么”。
-- 强化项目区，把项目卡片改成真正的作品入口，并保留后续替换真实案例的空间。
-- 调整视觉系统，使用更清爽的浅色背景、克制的青绿/珊瑚/靛蓝点缀和稳定的卡片比例。
-- 优化移动端布局，确保首屏、卡片、导航和联系入口在窄屏下不横向溢出。
+这版改造参考了几个热门 GitHub 主页/作品集项目的优点：
+
+- `saadpasta/developerFolio`：完整的一页式个人主页结构，强调首屏、项目、能力和联系入口。
+- `cobiwave/simplefolio`：项目展示保持直接、清楚，不让装饰抢走内容。
+- `anuraghazra/github-readme-stats`：用数据卡片和状态感增强 GitHub-native 气质。
+- `abhisheknaiidu/awesome-github-profile-readme`：借鉴 Profile README 的标签化、技术栈和公开成长轨迹表达。
+
+落地到本项目后，重点不是复制它们的外观，而是吸收它们的表达方式：
+
+- 首屏改成暗色 GitHub 工作台风格，强化第一眼识别度。
+- 添加仓库状态面板、动态技术栈、项目筛选、滚动进度、计数动画和卡片跟手动效。
+- 项目区、能力区、路径区、记录区按“看定位 -> 看项目 -> 看能力 -> 看迭代 -> 联系”的逻辑组织。
+- 保持零构建，仍然只依赖 `index.html`、`styles.css`、`script.js` 和 `assets/`。
+- 添加 `prefers-reduced-motion` 降级，避免动效影响需要减少动态效果的用户。
 
 ## 文件结构
 
 - `index.html`：网站入口和页面结构。
-- `styles.css`：视觉系统、布局和响应式样式。
-- `script.js`：个人信息、项目、能力、时间线和记录列表的数据。
+- `styles.css`：视觉系统、布局、响应式样式和动画。
+- `script.js`：个人信息、项目、能力、工作流、记录列表和轻交互。
 - `assets/`：首屏和项目视觉资源。
 - `.nojekyll`：让 GitHub Pages 按普通静态文件发布。
 
@@ -32,7 +42,7 @@ const profile = {
 };
 ```
 
-然后继续替换 `projects`、`capabilities`、`timeline` 和 `writing` 中的内容。图片可以放到 `assets/` 目录，再把对应路径改成 `./assets/your-image.webp`。
+然后继续替换 `projects`、`capabilities`、`workflow` 和 `writing` 中的内容。图片可以放到 `assets/` 目录，再把对应路径改成 `./assets/your-image.webp`。
 
 ## GitHub Pages 部署
 
