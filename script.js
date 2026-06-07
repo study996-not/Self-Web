@@ -121,9 +121,9 @@ const writing = [
   },
   {
     date: "Note 03",
-    title: "把项目复盘写成可复用资产",
-    text: "复盘不是补交作业，而是把问题、判断和解决路径整理成下一次可以复用的经验。",
-    url: "#contact",
+    title: "LaTeX 数学公式资源入口",
+    text: "收纳 UinIO 的 LaTeX/MathJax 语法手册链接，作为写笔记、文档和网页公式时的快速索引。",
+    url: "./resources.html",
   },
 ];
 
@@ -156,7 +156,10 @@ const setProfileContent = () => {
 const linkAttrs = (url) => (url.startsWith("http") ? 'target="_blank" rel="noreferrer"' : "");
 
 const renderMetrics = () => {
-  document.querySelector("#hero-metrics").innerHTML = metrics
+  const container = document.querySelector("#hero-metrics");
+  if (!container) return;
+
+  container.innerHTML = metrics
     .map(
       (item) => `
         <div class="metric-card" data-reveal>
@@ -169,14 +172,20 @@ const renderMetrics = () => {
 };
 
 const renderStack = () => {
+  const container = document.querySelector("#signal-stack");
+  if (!container) return;
+
   const stackItems = [...stack, ...stack]
     .map((item) => `<span>${item}</span>`)
     .join("");
-  document.querySelector("#signal-stack").innerHTML = `<div class="stack-track">${stackItems}</div>`;
+  container.innerHTML = `<div class="stack-track">${stackItems}</div>`;
 };
 
 const renderConsole = () => {
-  document.querySelector("#console-lines").innerHTML = consoleLines
+  const container = document.querySelector("#console-lines");
+  if (!container) return;
+
+  container.innerHTML = consoleLines
     .map(
       ([label, text], index) => `
         <div class="console-line" style="--line-index: ${index}">
@@ -189,6 +198,8 @@ const renderConsole = () => {
 };
 
 const renderFilters = () => {
+  if (!filterBar) return;
+
   filterBar.innerHTML = filters
     .map(
       (filter, index) => `
@@ -201,6 +212,8 @@ const renderFilters = () => {
 };
 
 const renderProjects = (activeFilter = "all") => {
+  if (!projectGrid) return;
+
   const visibleProjects =
     activeFilter === "all" ? projects : projects.filter((project) => project.category === activeFilter);
 
@@ -233,6 +246,8 @@ const renderProjects = (activeFilter = "all") => {
 };
 
 const renderCapabilities = () => {
+  if (!capabilityGrid) return;
+
   capabilityGrid.innerHTML = capabilities
     .map(
       ([number, title, text]) => `
@@ -247,6 +262,8 @@ const renderCapabilities = () => {
 };
 
 const renderWorkflow = () => {
+  if (!workflowList) return;
+
   workflowList.innerHTML = workflow
     .map(
       (item) => `
@@ -263,6 +280,8 @@ const renderWorkflow = () => {
 };
 
 const renderWriting = () => {
+  if (!writingList) return;
+
   writingList.innerHTML = writing
     .map(
       (item) => `
@@ -270,7 +289,7 @@ const renderWriting = () => {
           <time>${item.date}</time>
           <h3>${item.title}</h3>
           <p>${item.text}</p>
-          <a class="text-link" href="${item.url}">预留入口</a>
+          <a class="text-link" href="${item.url}">${item.url.startsWith("./resources") ? "查看资源" : "预留入口"}</a>
         </article>
       `,
     )
@@ -278,6 +297,8 @@ const renderWriting = () => {
 };
 
 const initFilters = () => {
+  if (!filterBar) return;
+
   filterBar.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
@@ -317,6 +338,8 @@ const initReveal = () => {
 
 const initCounters = () => {
   const counters = document.querySelectorAll("[data-count]");
+  if (!counters.length) return;
+
   if (!("IntersectionObserver" in window)) {
     counters.forEach((counter) => {
       counter.textContent = counter.dataset.count;
@@ -378,6 +401,7 @@ const initCardMotion = () => {
 const initNavigation = () => {
   const button = document.querySelector(".menu-button");
   const mobileNav = document.querySelector("#mobile-nav");
+  if (!button || !mobileNav) return;
 
   const closeMenu = () => {
     button.setAttribute("aria-expanded", "false");
@@ -403,6 +427,8 @@ const initNavigation = () => {
 
 const initHeaderElevation = () => {
   const header = document.querySelector("[data-elevate]");
+  if (!header) return;
+
   const elevate = () => {
     header.classList.toggle("is-elevated", window.scrollY > 8);
   };
@@ -412,6 +438,8 @@ const initHeaderElevation = () => {
 
 const initScrollProgress = () => {
   const progress = document.querySelector(".scroll-progress");
+  if (!progress) return;
+
   const update = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? window.scrollY / max : 0;
@@ -424,15 +452,17 @@ const initScrollProgress = () => {
 
 const initActiveNav = () => {
   const navLinks = [...document.querySelectorAll(".site-nav a, .mobile-nav a")];
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  if (!navLinks.length || !("IntersectionObserver" in window)) return;
+
+  const sectionLinks = navLinks.filter((link) => link.getAttribute("href")?.startsWith("#"));
+  const sections = sectionLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  if (!sections.length) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
+        sectionLinks.forEach((link) => {
           link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
         });
       });
@@ -460,4 +490,7 @@ initNavigation();
 initHeaderElevation();
 initScrollProgress();
 initActiveNav();
-document.querySelector("#year").textContent = new Date().getFullYear();
+const year = document.querySelector("#year");
+if (year) {
+  year.textContent = new Date().getFullYear();
+}

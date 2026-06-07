@@ -22,10 +22,23 @@
 ## 文件结构
 
 - `index.html`：网站入口和页面结构。
+- `resources.html`：学习资源入口，目前收录 LaTeX/MathJax 数学公式参考资料。
 - `styles.css`：视觉系统、布局、响应式样式和动画。
 - `script.js`：个人信息、项目、能力、工作流、记录列表和轻交互。
 - `assets/`：首屏和项目视觉资源。
 - `.nojekyll`：让 GitHub Pages 按普通静态文件发布。
+
+## 学习资源
+
+新增的 `resources.html` 先作为轻量资源库使用，不搬运外部文章全文，只保存摘要、查阅场景和来源入口。
+
+当前收录：
+
+- Hank / UinIO.com 电子技术实验室：《通用 LaTeX 数学公式语法手册》
+- 原文：`http://www.uinio.com/Math/LaTex/`
+- 作者主页：`https://github.com/uinika`、`https://gitee.com/uinika`
+
+该资源适合查阅 LaTeX/MathJax 中的希腊字母、运算符、分数、根式、积分、矩阵、方程组、括号、颜色和字体等常用写法。页面末尾保留引用与致谢说明。
 
 ## 替换个人信息
 

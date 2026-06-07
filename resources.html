@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学习资源 | Self-Web</title>
+    <meta
+      name="description"
+      content="Self-Web 的学习资源页，整理 LaTeX 数学公式、MathJax 语法和长期可复用的资料入口。"
+    />
+    <meta name="author" content="study996-not" />
+    <meta name="theme-color" content="#07111f" />
+    <meta property="og:title" content="学习资源 | Self-Web" />
+    <meta
+      property="og:description"
+      content="整理 LaTeX/MathJax 数学公式资料入口，并向 UinIO.com 电子技术实验室的原文资源致谢。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/hero-composition.webp" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="resource-page">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header" data-elevate>
+      <a class="brand" href="./index.html#top" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text" data-profile="shortName">Self-Web</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./index.html#work">项目</a>
+        <a href="./index.html#capabilities">能力</a>
+        <a href="./index.html#workflow">路径</a>
+        <a href="./index.html#writing">记录</a>
+        <a class="is-active" href="./resources.html">资源</a>
+        <a href="./index.html#contact">联系</a>
+      </nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span aria-hidden="true"></span>
+        <span class="sr-only">打开导航</span>
+      </button>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="./index.html#work">项目</a>
+      <a href="./index.html#capabilities">能力</a>
+      <a href="./index.html#workflow">路径</a>
+      <a href="./index.html#writing">记录</a>
+      <a class="is-active" href="./resources.html">资源</a>
+      <a href="./index.html#contact">联系</a>
+    </nav>
+
+    <main id="main">
+      <section class="resource-hero section" aria-labelledby="resource-title">
+        <div class="resource-hero-copy">
+          <p class="eyebrow">Learning resources · LaTeX · MathJax</p>
+          <h1 id="resource-title">把常用数学公式语法，整理成可以随手回来的资源入口。</h1>
+          <p>
+            这一页先收纳 LaTeX/MathJax 数学公式资料，用简洁摘要、分类标签和原文链接承载查阅入口；
+            真正需要完整语法表时，直接跳转到原作者页面阅读。
+          </p>
+          <div class="hero-actions" aria-label="资源页主要操作">
+            <a
+              class="button primary"
+              href="http://www.uinio.com/Math/LaTex/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>查看原文</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button secondary" href="./index.html#writing">
+              <span>返回记录</span>
+              <span aria-hidden="true">-></span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="resource-panel motion-card" aria-label="资源概览" data-reveal>
+          <div class="resource-panel-top">
+            <span>Featured source</span>
+            <strong>UinIO Lab</strong>
+          </div>
+          <div class="formula-preview" aria-hidden="true">
+            <code>\int_a^b f(x)\,dx</code>
+            <code>\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}</code>
+            <code>\alpha + \beta \rightarrow \gamma</code>
+          </div>
+          <dl class="resource-facts">
+            <div>
+              <dt>作者</dt>
+              <dd>Hank</dd>
+            </div>
+            <div>
+              <dt>发布 / 更新</dt>
+              <dd>2020-10-06 / 2022-03-08</dd>
+            </div>
+            <div>
+              <dt>许可标识</dt>
+              <dd>CC BY-NC 相关授权</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="section resource-section" aria-labelledby="latex-resource-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected resource</p>
+            <h2 id="latex-resource-title">LaTeX 数学公式资源</h2>
+          </div>
+          <p>
+            这里不复制原文全文，只保留查阅线索、主题摘要和来源说明，方便之后扩展成自己的学习资源库。
+          </p>
+        </div>
+
+        <article class="resource-card motion-card" data-reveal>
+          <div class="resource-card-main">
+            <p class="resource-kicker">MathJax / LaTeX syntax manual</p>
+            <h3>通用 LaTeX 数学公式语法手册</h3>
+            <p>
+              原文系统整理了 Web 场景下常用的 LaTeX 数学公式写法，适合在写笔记、文档、
+              README 或网页公式时快速查找符号和结构。
+            </p>
+            <ul class="resource-tags" aria-label="资源覆盖范围">
+              <li>希腊字母</li>
+              <li>运算符</li>
+              <li>分数与根式</li>
+              <li>积分与极限</li>
+              <li>矩阵</li>
+              <li>方程组</li>
+              <li>括号</li>
+              <li>颜色与字体</li>
+            </ul>
+          </div>
+          <div class="resource-card-side">
+            <a
+              class="resource-action"
+              href="http://www.uinio.com/Math/LaTex/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>原文页面</span>
+              <strong>www.uinio.com/Math/LaTex</strong>
+            </a>
+            <a class="resource-action" href="https://github.com/uinika" target="_blank" rel="noreferrer">
+              <span>作者 GitHub</span>
+              <strong>github.com/uinika</strong>
+            </a>
+            <a class="resource-action" href="https://gitee.com/uinika" target="_blank" rel="noreferrer">
+              <span>作者 Gitee</span>
+              <strong>gitee.com/uinika</strong>
+            </a>
+          </div>
+        </article>
+
+        <div class="resource-grid" aria-label="推荐查阅场景">
+          <article class="resource-note motion-card" data-reveal>
+            <span>01</span>
+            <h3>写 Markdown 笔记</h3>
+            <p>遇到上下标、分式、箭头、集合或矩阵时，可以把它作为快速索引。</p>
+          </article>
+          <article class="resource-note motion-card" data-reveal>
+            <span>02</span>
+            <h3>整理项目文档</h3>
+            <p>在 README、实验记录和公式推导页面里保持符号写法统一。</p>
+          </article>
+          <article class="resource-note motion-card" data-reveal>
+            <span>03</span>
+            <h3>扩展个人知识库</h3>
+            <p>后续可以继续追加数学、工程、前端和 AI 工具类资源入口。</p>
+          </article>
+        </div>
+
+        <aside class="credit-box" aria-label="引用与致谢" data-reveal>
+          <h2>引用与致谢</h2>
+          <p>
+            本页资源整理参考 Hank 发布于 UinIO.com 电子技术实验室的
+            <a href="http://www.uinio.com/Math/LaTex/" target="_blank" rel="noreferrer">《通用 LaTeX 数学公式语法手册》</a>。
+            感谢原作者对 LaTeX/MathJax 语法资料的整理与分享。当前未找到该文章对应的具体 GitHub
+            源码仓库，因此这里只列出作者主页：
+            <a href="https://github.com/uinika" target="_blank" rel="noreferrer">GitHub</a> /
+            <a href="https://gitee.com/uinika" target="_blank" rel="noreferrer">Gitee</a>。
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-profile="name">study996-not</span> · Learning resources ·
+        <span id="year">2026</span>
+      </p>
+      <a href="./index.html#top">回到首页</a>
+    </footer>
+  </body>
+</html>
